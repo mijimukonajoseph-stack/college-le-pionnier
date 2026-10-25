@@ -1,0 +1,1 @@
+Site institutionnel du Collège Le Pionnier. Remplacez assets/logo.svg par le logo officiel si nécessaire, ainsi que les visuels hero.svg et school.svg par vos photographies.
