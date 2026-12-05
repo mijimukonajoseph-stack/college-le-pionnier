@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- ============================================================
+     SÉCURITÉ — Content Security Policy (unique, valide, restrictive)
+     Remarque : frame-ancestors remplace X-Frame-Options côté HTML.
+     X-Content-Type-Options et X-Frame-Options doivent être envoyés
+     par le SERVEUR (voir .htaccess / nginx en bas de fichier).
+     ============================================================ -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data:;
+               font-src 'self';
+               connect-src 'self';
+               object-src 'none';
+               base-uri 'self';
+               form-action 'self';
+               frame-ancestors 'none';
+               upgrade-insecure-requests;">
+
+<!-- Referrer limité -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Désactivation des API sensibles -->
+<meta http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+
+<title>Collège Le Pionnier | Kolwezi</title>
+
+<style>
+:root{
+  --navy:#071b33;
+  --blue:#12395d;
+  --gold:#aea200;
+  --light:#f5f4ef;
+  --text:#17202a;
+  --muted:#5a6672;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+}
+h1,h2,h3{
+  font-family:Georgia,"Century gothic",serif;
+  font-weight:500;
+  line-height:1.15;
+}
+a{text-decoration:none;color:inherit}
+a:focus-visible,
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.container{width:min(1160px,92%);margin:auto}
+/* Barre supérieure */
+.top{background:var(--navy);color:#dce5ee;font-size:13px;padding:8px 0}
+.top .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* En-tête */
+header{
+  position:sticky;top:0;z-index:20;
+  background:#fff;border-bottom:1px solid #ddd;
+}
+.nav{
+  height:84px;display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:58px;height:58px;object-fit:contain}
+.brand b{display:block;color:var(--navy);font:600 20px Georgia,serif}
+.brand span{
+  display:block;color:var(--muted);
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.admit{background:var(--navy);color:#fff !important;padding:12px 18px;border-radius:2px}
+.admit:hover{background:var(--blue)}
+
+/* Héros */
+.hero{
+  min-height:650px;
+  background:
+    linear-gradient(90deg,rgba(7,27,51,.92),rgba(7,27,51,.65),rgba(7,27,51,.20)),
+    url("assets/hero.svg") center/cover;
+  display:flex;align-items:center;color:#fff;
+}
+.hero-content{max-width:760px;padding:90px 0}
+.eyebrow{
+  color:var(--gold);
+  font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.hero h1{font-size:clamp(44px,6vw,76px);margin:18px 0}
+.hero p{font-size:18px;max-width:650px;color:#eef2f6}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  padding:14px 23px;font-weight:700;font-size:14px;
+  border:1px solid #fff;display:inline-block;transition:.2s;
+}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.white:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.outline{color:#fff;background:transparent}
+.btn.outline:hover{background:#fff;color:var(--navy)}
+.btn.gold{background:var(--gold);color:#fff;border:0}
+.btn.gold:hover{background:#8f8700}
+
+/* Sections */
+section{padding:88px 0}
+.light{background:var(--light)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.photo{
+  min-height:420px;
+  background:url("assets/school.svg") center/cover;
+}
+.copy h2,.head h2{font-size:44px;color:var(--navy);margin:12px 0 18px}
+.copy p,.head p{color:var(--muted)}
+.rule{width:65px;height:2px;background:var(--gold);margin:24px 0}
+.head{max-width:720px;margin-bottom:42px}
+.head h2{margin-top:12px}
+
+/* Cartes — fond clair corrigé (l'ancien bleu translucide rendait le texte illisible) */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:#fff;
+  border:1px solid #dfe3e8;
+  padding:32px;
+  min-height:220px;
+  border-radius:4px;
+}
+.card .num{color:var(--gold);font-weight:bold;letter-spacing:1px}
+.card h3{font-size:28px;color:var(--navy);margin:15px 0}
+.card p{color:var(--muted);font-size:15px}
+
+/* Options du secondaire */
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.option{
+  background:var(--navy);color:#fff;
+  padding:28px 22px;min-height:145px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:.2s;border-radius:4px;
+}
+.option:hover{transform:translateY(-4px);background:var(--blue)}
+.option small{color:#d8c18e;letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.option strong{font:500 23px Georgia,serif}
+
+/* Citation — contraste corrigé (ancien texte bleu sur fond navy = illisible) */
+.quote{background:var(--navy);color:#fff;text-align:center}
+.quote p{
+  font:italic 28px Georgia,serif;
+  max-width:850px;margin:auto;color:#f1f4f8;
+}
+.quote small{color:var(--gold);letter-spacing:2px;display:block;margin-top:16px}
+
+/* Admissions */
+.admissions{background:var(--light)}
+.adbox{
+  background:#fff;border:1px solid #dfe3e8;
+  padding:42px;
+  display:flex;justify-content:space-between;align-items:center;gap:25px;
+  border-radius:4px;
+}
+.adbox h2{font-size:40px;color:var(--navy);margin:10px 0}
+.adbox p{color:var(--muted);margin:0}
+
+/* Pied de page — contraste corrigé (ancien texte sombre sur fond sombre = invisible) */
+footer{background:#021326;color:#aebbc9;padding:60px 0 22px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
+.foot h3{color:#fff;font-size:23px;margin-top:0}
+.foot p,.foot li{font-size:14px;color:#aebbc9}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot a:hover{color:var(--gold)}
+.bottom{
+  border-top:1px solid #1d3550;margin-top:40px;padding-top:18px;
+  font-size:12px;color:#8fa0b3;
+}
+
+/* Responsive */
+@media(max-width:850px){
+  nav{display:none}
+  .intro,.cards{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr 1fr}
+  .adbox{display:block}
+  .adbox .btn{margin-top:20px;display:inline-block}
+}
+@media(max-width:560px){
+  .top .container{display:block;text-align:center}
+  .hero{min-height:590px}
+  .hero h1{font-size:45px}
+  .hero p{font-size:16px}
+  .options{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .adbox h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== BARRE SUPÉRIEURE ==================== -->
+<div class="top">
+  <div class="container">
+    <span>Collège Le Pionnier — Kolwezi, RDC</span>
+    <a href="tel:+243998958974">+243 998 958 974</a>
+  </div>
+</div>
+
+<!-- ==================== EN-TÊTE / NAVIGATION ==================== -->
+<header>
+  <div class="container nav">
+    <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+      <img src="assets/LOGO.svg" alt="Logo du Collège Le Pionnier">
+      <div>
+        <b>Collège Le Pionnier</b>
+        <span>Excellence · Discipline · Réussite</span>
+      </div>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#ecole">L'École</a>
+      <a href="#enseignement">Enseignement</a>
+      <a href="#options">Options</a>
+      <a class="admit" href="#admissions">Admissions</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== HÉROS ==================== -->
+<section id="accueil" class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Collège Le Pionnier · Kolwezi</div>
+    <h1>Former aujourd'hui les bâtisseurs de demain.</h1>
+    <p>Un établissement tourné vers l'excellence académique, la discipline et la préparation des jeunes à leur avenir.</p>
+    <div class="buttons">
+      <a class="btn white" href="#ecole">Découvrir l'école</a>
+      <a class="btn outline" href="#admissions">Admissions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== L'ÉCOLE ==================== -->
+<section id="ecole">
+  <div class="container intro">
+    <div class="photo" role="img" aria-label="Vue de l'école"></div>
+    <div class="copy">
+      <div class="eyebrow">L'École</div>
+      <h2>Une institution qui place l'élève au centre.</h2>
+      <div class="rule"></div>
+      <p>Le Collège Le Pionnier accompagne les élèves dans leur parcours scolaire avec une approche fondée sur le travail, la discipline et la réussite.</p>
+      <p>Implanté à Kolwezi, l'établissement propose un parcours structuré de la maternelle au secondaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== IDENTITÉ ==================== -->
+<section class="light">
+  <div class="container">
+    <div class="head">
+      <div class="eyebrow">Notre identité</div>
+      <h2>Mission, vision et valeurs</h2>
+      <p>Les principes qui donnent une direction claire à la communauté du Collège Le Pionnier.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Notre mission</h3>
+        <p>Offrir un cadre d'apprentissage sérieux qui développe les connaissances, les compétences et le sens des responsabilités.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Notre vision</h3>
+        <p>Construire une institution reconnue pour la qualité de son enseignement et la préparation des jeunes à leur avenir.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Nos valeurs</h3>
+        <p>Travail, discipline, respect, intégrité, responsabilité et recherche constante de l'excellence.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MOT DE LA DIRECTION ==================== -->
+<section>
+  <div class="container">
+    <div class="head">
+      <div class="eyebrow">Mot de la direction</div>
+      <h2>Grandir par le savoir et par l'effort.</h2>
+      <p>Le parcours scolaire est une étape essentielle pour préparer chaque élève à construire son avenir avec confiance et responsabilité.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ENSEIGNEMENT ==================== -->
+<section id="enseignement" class="light">
+  <div class="container">
+    <div class="head">
+      <div class="eyebrow">Enseignement</div>
+      <h2>Un parcours organisé en trois niveaux.</h2>
+      <p>Chaque niveau bénéficie d'une présentation adaptée à son étape de formation.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="num">NIVEAU 01</div>
+        <h3>Maternelle</h3>
+        <p>Un premier environnement scolaire destiné à éveiller la curiosité, l'autonomie et les bases de l'apprentissage.</p>
+      </article>
+      <article class="card">
+        <div class="num">NIVEAU 02</div>
+        <h3>Primaire</h3>
+        <p>Une formation fondamentale destinée à consolider les connaissances et les méthodes de travail.</p>
+      </article>
+      <article class="card">
+        <div class="num">NIVEAU 03</div>
+        <h3>Secondaire</h3>
+        <p>Un parcours qui prépare les élèves à la poursuite des études et à leur orientation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OPTIONS ==================== -->
+<section id="options">
+  <div class="container">
+    <div class="head">
+      <div class="eyebrow">Secondaire</div>
+      <h2>Les options de formation</h2>
+      <p>Les options sont présentées comme des parcours institutionnels.</p>
+    </div>
+    <div class="options">
+      <div class="option"><small>Option 01</small><strong>GEOMINE</strong></div>
+      <div class="option"><small>Option 02</small><strong>Électricité</strong></div>
+      <div class="option"><small>Option 03</small><strong>Commercial et Gestion</strong></div>
+      <div class="option"><small>Option 04</small><strong>Pédagogie</strong></div>
+      <div class="option"><small>Option 05</small><strong>Mécanique Générale</strong></div>
+      <div class="option"><small>Option 06</small><strong>Métallurgie</strong></div>
+      <div class="option"><small>Option 07</small><strong>Scientifique</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CITATION ==================== -->
+<section class="quote">
+  <div class="container">
+    <p>« L'éducation prépare chaque élève à construire son avenir. »</p>
+    <small>Collège Le Pionnier</small>
+  </div>
+</section>
+
+<!-- ==================== ADMISSIONS ==================== -->
+<section id="admissions" class="admissions">
+  <div class="container adbox">
+    <div>
+      <div class="eyebrow">Admissions</div>
+      <h2>Préparer l'avenir commence ici.</h2>
+      <p>Pour toute information concernant l'admission, contactez directement le Collège Le Pionnier.</p>
+    </div>
+    <a class="btn gold" href="tel:+243998958974">Nous contacter</a>
+  </div>
+</section>
+
+<!-- ==================== PIED DE PAGE ==================== -->
+<footer>
+  <div class="container foot">
+    <div>
+      <h3>Collège Le Pionnier</h3>
+      <p>Établissement scolaire à Kolwezi dédié à l'apprentissage, à la discipline et à la réussite.</p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#ecole">L'École</a></li>
+        <li><a href="#enseignement">Enseignement</a></li>
+        <li><a href="#options">Options</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>Quartier ISTM</li>
+        <li>Avenue Chefferie des Bayeke</li>
+        <li>Kolwezi, RDC</li>
+        <li><a href="tel:+243998958974">+243 998 958 974</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bottom">© 2026 Collège Le Pionnier. Tous droits réservés.</div>
+</footer>
+
+</body>
+</html>
