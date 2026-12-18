@@ -1,0 +1,19 @@
+{
+  "name": "Collège Le Pionnier",
+  "short_name": "Le Pionnier",
+  "description": "Site institutionnel du Collège Le Pionnier à Kolwezi.",
+  "lang": "fr",
+  "start_url": "/college-le-pionnier/",
+  "scope": "/college-le-pionnier/",
+  "display": "standalone",
+  "background_color": "#071b33",
+  "theme_color": "#071b33",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

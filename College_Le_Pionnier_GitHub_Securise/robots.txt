@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mijimukonajoseph-stack.github.io/college-le-pionnier/sitemap.xml
